@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="AppReservasLiss.API/AppReservasLiss.API.csproj" />
+  <Project Path="AppReservasLiss.Application/AppReservasLiss.Application.csproj" />
+  <Project Path="AppReservasLiss.Infrastructure/AppReservasLiss.Infrastructure.csproj" />
+  <Project Path="AppReservasLiss/AppReservasLiss.Domain.csproj" />
+  <Project Path="Frontend2/frontend2.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
