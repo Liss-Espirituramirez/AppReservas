@@ -73,8 +73,8 @@ namespace AppReservasLiss.Application.Servicios
             var usuario = await _uow.Usuarios.ObtenerPorEmailAsync(dto.Email.ToLower())
                 ?? throw new ExcepcionNegocio("Credenciales inválidas.", 401);
 
-            if (!usuario.Confirmado)
-                throw new ExcepcionNegocio("Debes confirmar tu cuenta antes de iniciar sesión. Revisa tu correo.", 403);
+            //if (!usuario.Confirmado)
+               // throw new ExcepcionNegocio("Debes confirmar tu cuenta antes de iniciar sesión. Revisa tu correo.", 403);
 
             if (!BCrypt.Net.BCrypt.Verify(dto.Contrasena, usuario.HashContrasena))
                 throw new ExcepcionNegocio("Credenciales inválidas.", 401);

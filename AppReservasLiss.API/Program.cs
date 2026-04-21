@@ -23,7 +23,7 @@ builder.Services.AddDbContext<AlojamientosDbContext>(opt =>
 builder.Services.AddScoped<IUnidadDeTrabajo, UnidadDeTrabajo>();
 
 // ── EMAIL ────────────────────────────────────────────────────────
-builder.Services.AddScoped<IServicioEmail, EmailSimulado>();
+builder.Services.AddScoped<IServicioEmail, EmailServicio>();
 
 // ── NOTIFICACIONES ───────────────────────────────────────────────
 // SOLO UNA IMPLEMENTACIÓN (IMPORTANTE)
@@ -61,7 +61,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddCors(opt =>
 {
     opt.AddPolicy("FrontendPolicy", policy =>
-        policy.WithOrigins("http://localhost:3000", "http://localhost:5173")
+        policy.WithOrigins("http://localhost:5175")
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials());
@@ -118,11 +118,12 @@ if (app.Environment.IsDevelopment())
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "StayHub API v1"));
 }
 
-app.UseHttpsRedirection();
+app.UseRouting();
 app.UseCors("FrontendPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+
 
 // ── MIGRACIONES AUTOMÁTICAS ─────────────────────────────────────
 if (app.Environment.IsDevelopment())

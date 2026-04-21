@@ -1,10 +1,10 @@
-import { defineConfig } from 'vite';
-import plugin from '@vitejs/plugin-react';
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-// https://vitejs.dev/config/
 export default defineConfig({
-    plugins: [plugin()],
+    plugins: [react()],
     server: {
-        port: 53754,
+        port: 5175,
+        strictPort: true, // si el puerto está ocupado, falla en vez de cambiar
     }
 })
